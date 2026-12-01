@@ -1,5 +1,6 @@
 import argparse
 import re
+from collections import Counter
 
 class Solution:
   filename_real_input = 'real_input.txt'
@@ -13,12 +14,19 @@ class Solution:
     self.filename = self.filename_test_input if test else self.filename_real_input
     self.file = open(self.filename,'r').read()
     self.lines = self.file.splitlines()
+    self.sorted_counts = sorted(Counter(self.lines).items(), key=lambda x:x[1])
     
   def part1(self):
-    pass
+    res = 1
+    for num, count in self.sorted_counts[-3:]:
+      res *= int(num)
+    return res
   
   def part2(self):
-    pass
+    res = 1
+    for num, count in self.sorted_counts[:3]:
+      res *= int(num)
+    return res
   
 if __name__ == '__main__':
   parser = argparse.ArgumentParser('Solution file')

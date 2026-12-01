@@ -43,9 +43,9 @@ allows to retrieve all the content associated to day 1 of year 2026, in the dire
 Running `collect` again on a day that already exists only refreshes *README.md* : your *solution.py* and the downloaded inputs are left untouched. This is how you retrieve the statement of part 2 once part 1 is solved.
 
 During your first query, the script will ask for your session token in order to download the input file (it will then be stored in the file named *.aoc_session* for the future commands). To get your session token, follow this procedure :
-* Go to AOC official website (https://adventofcode.com/) and login to your personnal account                                              │
-* Inspect the webpage using your browser (e.g Firefox, Google)                                                                            │
-* Go to section 'Network', then refresh the page                                                                                          │
+* Go to AOC official website (https://adventofcode.com/) and login to your personnal account                                            
+* Inspect the webpage using your browser (e.g Firefox, Google)                                            
+* Go to section 'Network', then refresh the page                                              
 * Check the first 'GET' item and the argument 'Cookie' (must be the pattern :session=<your_session_token>) 
 
 Example of expected output :

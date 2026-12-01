@@ -4,27 +4,43 @@ Python Toolkit dedicated to the [Advent Of Code yearly challenge (AOC)](https://
 
 ## 1. Usage
 
-### 1.1. Virtual environment
+### 1.1. Installation
 
-In order to use this toolkit, you will need to retrieve the dependencies of the project. The latter is using the dependencies manager [*uv*](https://docs.astral.sh/uv/guides/install-python/). It is also possible to retrieve the dependencies manually by using the [requirements.txt file](./requirements.txt).
+The project is managed with the dependencies manager [*uv*](https://docs.astral.sh/uv/guides/install-python/). Install it, then synchronise the environment : this creates the `.venv` and installs the `aoc` command declared in [pyproject.toml](./pyproject.toml).
 
 ```shell
 pip3 install uv
+uv sync
+```
+
+Every command below can then be run through `uv run`, with no activation needed :
+
+```shell
+uv run aoc --help
+```
+
+or directly, once the virtual environment is activated :
+
+```shell
+source .venv/bin/activate
+aoc --help
 ```
 
 ### 1.2. Retrieve the daily problem
 
 ```shell
-uv run main.py collect -d 1 -y 2025
-# -d , --day : selected day
+uv run aoc collect -d 1 -y 2026
+# -d, --day  : selected day
 # -y, --year : selected year
 ```
 
-allows to retrieve all the content associated to day 1 of year 2025 : 
+allows to retrieve all the content associated to day 1 of year 2026, in the directory `problems/2026/day_1/` :
 * *README.md* : explanation of the given day problem
 * *test_input.txt* : test input to validate your solution
 * *real_input.txt* : final input to produce your final submission
 * *solution.py* : python script template to fill with the solution
+
+Running `collect` again on a day that already exists only refreshes *README.md* : your *solution.py* and the downloaded inputs are left untouched. This is how you retrieve the statement of part 2 once part 1 is solved.
 
 During your first query, the script will ask for your session token in order to download the input file (it will then be stored in the file named *.aoc_session* for the future commands). To get your session token, follow this procedure :
 * Go to AOC official website (https://adventofcode.com/) and login to your personnal account                                              │
@@ -32,37 +48,70 @@ During your first query, the script will ask for your session token in order to 
 * Go to section 'Network', then refresh the page                                                                                          │
 * Check the first 'GET' item and the argument 'Cookie' (must be the pattern :session=<your_session_token>) 
 
-Example of expected output : 
+Example of expected output :
 ```bash
 ──────────────────────────────────────────────────────── Advent of Code (AOC) Toolkit ────────────────────────────────────────────────────────
-─────────────────────────────────────────────────────────── Collect Day 1 – 2025 ────────────────────────────────────────────────────────────
-README → problems/2025/day_1/README.md
-Test input → problems/2025/day_1/test_input.txt
-Real input → problems/2025/day_1/real_input.txt
+─────────────────────────────────────────────────────────── Collect Day 1 – 2026 ────────────────────────────────────────────────────────────
+README → problems/2026/day_1/README.md
+Test input → problems/2026/day_1/test_input.txt
+Real input → problems/2026/day_1/real_input.txt
 ✔ Collect done !
 ```
-### 1.3. Run your solution 
+
+### 1.3. Run your solution
 
 ```shell
-uv run main.py run -d 1 -y 2025 -p 1 -t true
-# -d , --day : selected day
-# -y, --year : selected year
-# -p, --part : part 1 or 2
-# -t, --test : test (True) or real (False) input
+uv run aoc run -d 1 -y 2026 -p 1 -t -s
+# -d, --day    : selected day
+# -y, --year   : selected year
+# -p, --part   : part 1 or 2
+# -t, --test   : run on test_input.txt (flag, takes no value)
+# -s, --submit : run on real_input.txt, then submit the answer to AOC
 ```
 
-will run you **solution.py** and collect the answer for the provided part and input type (test input or real input). For example, the provided command will run the solution of **part 1** (third argument) for **test mode set to true** (fourth argument) for puzzle day 1 of 2025. 
+will run your **solution.py** and collect the answer for the provided part and input type. For example, the command above runs **part 1** on the **test input** for puzzle day 1 of 2026.
 
-Example of expected output : 
+`--test` and `--submit` are flags and are mutually exclusive. When neither is given, the solution runs on the real input without submitting anything :
+
+| command | input used | answer submitted |
+|---|---|---|
+| `uv run aoc run -d 1 -y 2026 -p 1 -t` | *test_input.txt* | no |
+| `uv run aoc run -d 1 -y 2026 -p 1` | *real_input.txt* | no |
+| `uv run aoc run -d 1 -y 2026 -p 1 -s` | *real_input.txt* | yes |
+
+In every case the answer is also copied to the clipboard.
+
+Example of expected output :
 
 ```bash
 ──────────────────────────────────────────────────────── Advent of Code (AOC) Toolkit ────────────────────────────────────────────────────────
- Year :2025
+ Year :2026
  Day :1
- Part :2
- Output : 123 
+ Part :1 (test input)
+ Output : 186276
 Result copied in clipboard ✔
 ```
+
+### 1.4. Submit your answer
+
+Adding `-s` / `--submit` to the `run` command posts the answer computed on the real input to AOC, and prints the verdict returned by the website :
+
+```shell
+uv run aoc run -d 1 -y 2026 -p 1 -s
+```
+
+```bash
+──────────────────────────────────────────────────────── Advent of Code (AOC) Toolkit ────────────────────────────────────────────────────────
+ Year :2026
+ Day :1
+ Part :1 (real input)
+ Output : 25303959
+Result copied in clipboard ✔
+──────────────────────────────────────────────────── Submit Day 1 – 2026 – Part 1 ───────────────────────────────────────────────────────
+That's the right answer! You are one gold star closer to saving Christmas.
+```
+
+When part 1 is accepted, *README.md* of the day is automatically refreshed to add the statement of part 2.
 
 ## 2. Useful ressources for AOC
 

@@ -11,3 +11,13 @@ dependencies = [
     "requests>=2.32.5",
     "rich>=14.2.0",
 ]
+ 
+[project.scripts]
+aoc = "aoc.cli:main"
+ 
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+ 
+[tool.setuptools.packages.find]
+where = ["src"]
